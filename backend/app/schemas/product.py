@@ -35,3 +35,11 @@ class ProductListResponse(BaseModel):
     total: int = Field(..., description="Total number of products")
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ProductUpdate(BaseModel):
+    name: Optional[str] = Field(None, min_length=3, max_length=100)
+    description: Optional[str] = Field(None, max_length=500)
+    price: Optional[float] = Field(None, gt=0)
+    category_id: Optional[int] = None
+    image_url: Optional[str] = None

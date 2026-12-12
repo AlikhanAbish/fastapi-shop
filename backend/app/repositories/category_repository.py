@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from ..models.category import Category
-from ..schemas.category import CategoryCreate
+from ..schemas.category import CategoryCreate, CategoryUpdate
 
 
 class CategoryRepository:
@@ -20,6 +20,16 @@ class CategoryRepository:
     def create(self, category_create: CategoryCreate) -> Category:
         db_category = Category(**category_create.model_dump())
         self.db.add(db_category)
+        self.db.commit()
+        self.db.refresh(db_category)
+        return db_category
+
+    def update(self, category_id: int, category_update: CategoryUpdate) -> Optional[Category]:
+        db_category = self.get_by_id(category_id)
+        if not db_category:
+            return None
+        for field, value in category_update.model_dump(exclude_unset=True).items():
+            setattr(db_category, field, value)
         self.db.commit()
         self.db.refresh(db_category)
         return db_category

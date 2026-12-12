@@ -14,3 +14,10 @@ class CategoryResponse(CategoryBase):
     id: int = Field(..., description="Category ID")
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class CategoryUpdate(BaseModel):
+    name: str | None = Field(None, min_length=3, max_length=100, description="Category name")
+    slug: str | None = Field(None, min_length=3, max_length=100, description="URL-friendly category name")
+
+    

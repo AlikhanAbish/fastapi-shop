@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from typing import List
 from ..repositories.category_repository import CategoryRepository
 from ..repositories.product_repository import ProductRepository
-from ..schemas.product import ProductCreate, ProductResponse, ProductListResponse
+from ..schemas.product import ProductCreate, ProductResponse, ProductListResponse, ProductUpdate
 from fastapi import HTTPException, status   
 
 
@@ -39,3 +39,9 @@ class ProductService:
         
         product = self.product_repository.create(product_data)
         return ProductResponse.model_validate(product)
+
+    def update_product(self, product_id: int, product_data: ProductUpdate) -> ProductResponse:
+        updated_product = self.product_repository.update(product_id, product_data)
+        if not updated_product:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+        return ProductResponse.model_validate(updated_product)
