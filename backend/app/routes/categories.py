@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
-from backend.app.schemas import CategoryCreate, CategoryResponse
+from ..schemas.category import CategoryCreate, CategoryResponse
 from ..services.category_service import CategoryService
 from ..database import get_db
 from typing import List

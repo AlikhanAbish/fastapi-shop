@@ -1,4 +1,4 @@
-from pydantic import Basemodel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 
 

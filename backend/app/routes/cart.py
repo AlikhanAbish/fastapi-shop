@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from ..schemas.cart import CartItemUpdate, CartItemCreate, CartResponse
-from backend.app.services.cart_services import CartService
-from backend.app.database import get_db
+from ..services.cart_service import CartService
+from ..database import get_db
 from typing import Dict
 from pydantic import BaseModel
 
 
 router = APIRouter(
-    prefix="api/carts",
-    tags="carts"
+    prefix="/api/carts",
+    tags=["carts"]
 )
 
 
@@ -49,7 +49,7 @@ def update_cart_item(request: UpdateCartRequest, db: Session = Depends(get_db)):
     service = CartService(db)
     item = CartItemUpdate(product_id=request.product_id, quantity=request.quantity)
     updated_cart = service.update_cart_item(request.cart, item)
-    return {"cart": updated_item}
+    return {"cart": updated_cart}
 
 
 @router.delete("/remove/{product_id}", status_code=status.HTTP_200_OK)
